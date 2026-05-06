@@ -1,0 +1,562 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open sans', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background-image: url('imges/العاصمة.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: rgb(0, 0, 0);
+}
+
+a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem;
+}
+
+a:hover {
+    color: rgb(239, 216, 151);
+}
+
+/*   Header   */
+header {
+    background-color: rgba(0, 0, 0, 0.7); /*   لون الشريط   */
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.logo a {
+    margin-right: auto;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.nav-links li {
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    padding: 10px 20px;
+    display: block;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.action-btn {
+    background-color: #ffcc00;
+    color: #000;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+    background-color: #ffd633;
+    color: #000;
+}
+
+/*   Sidebar   */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: -5px 0 10px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+    transition: right 0.4s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar.show {
+    right: 0;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    display: block;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-btn {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/*   Section Styling   */
+section#home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 1);
+    flex-direction: column;
+}
+
+#home h1 {
+    font-size: 4rem;
+    color: #fff;
+}
+
+#home p {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-top: 10px;
+}
+
+/*   Responsive Design   */
+@media (max-width: 800px) {
+    .nav-links {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+}
+
+/*   about   */
+.about{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.a-about{
+    max-width: 530px;
+    height: auto;
+    width: 100%;
+    border-radius: 8px;
+}
+
+/*   history   */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .container::-webkit-scrollbar {
+    display: none;
+}
+
+.container {
+    -ms-overflow-style: none;  /* للـ IE */
+    scrollbar-width: none;     /* للفايرفوكس */
+    scroll-behavior: smooth;
+}
+
+
+  .card {
+    position: relative;
+    height: 400px;
+    color: white;
+    overflow: hidden;
+    border-radius: 10px;
+    text-align: center;
+    flex: 0 0 300px; /* أو حسب حجم البطاقة */
+    scroll-snap-align: start;
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+  }
+
+  .card .overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* طبقة فوق الصورة */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+
+  .card button {
+    background-color: #f1e0c5;
+    border: none;
+    padding: 10px 20px;
+    color: #333;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .card button:hover {
+    background-color: #e3cba0;
+  }
+
+  .culture-section {
+    background-image: url('imges/bg-culture.jpg'); /* ← غيّر المسار لصورة خلفية مناسبة */
+    background-color: rgb(206, 227, 184);
+    background-size: cover;
+    background-position: center;
+    padding: 80px 20px;
+    position: relative;
+    color: white;
+  }
+  
+  .culture-section h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+    color: #f9f9f9;
+    font-family: 'Cairo', sans-serif;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+  }
+  
+  .card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  
+  /*   معالم السعودية   */
+  .tourism-section {
+    background-image: url('imges/tourism-background.jpg'); /* ← غيّر الخلفية حسب الحاجة */
+    background-color: rgb(142, 195, 142);
+    background-size: cover;
+    background-position: center;
+    padding: 80px 20px;
+    color: #fff;
+    text-align: center;
+  }
+
+  .tourism-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #fff;
+  }
+
+  .tourism-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .box {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    width: 320px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    text-align: right;
+  }
+
+  .box h3 {
+    font-size: 22px;
+    color: #fff;
+    margin: 15px 0 10px;
+  }
+
+  .box p {
+    font-size: 16px;
+    color: #e0e0e0;
+  }
+
+  .video-box {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .video-box:hover video {
+    opacity: 1;
+  }
+
+  .thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .video-box:hover .thumbnail {
+    opacity: 0;
+  }
+
+  .row {
+    display: flex;
+    justify-content: center; /* أو space-between أو flex-start */
+    flex-wrap: wrap; /* مهم للهواتف */
+    gap: 20px; /* مسافة بين العناصر */
+  }
+  
+  .box {
+    padding: 20px;
+    border-radius: 12px;
+    width: 250px;
+  }
+  
+  /*   الرؤية  */
+  .vision-section {
+    background-image: url('imges/نيوم.jpg'); /* ← غيّر المسار حسب الصورة */
+    background-size: cover;
+    background-position: center;
+    padding: 80px 20px;
+    color: #fff;
+    position: relative;
+  }
+  
+  .vision-section .overlay {
+    background-color: rgba(0, 0, 0, 0.6); /* تظليل داكن بسيط */
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 900px;
+    margin: auto;
+    backdrop-filter: blur(3px);
+  }
+  
+  .vision-section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #ffcc00;
+  }
+  
+  .vision-section h3 {
+    font-size: 24px;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+  
+  .vision-section p, .vision-section li {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f2f2f2;
+  }
+  
+  .vision-section ul {
+    list-style-type: square;
+    padding-right: 20px;
+    text-align: right;
+  }
+  
+  /*   الاخبار */
+  .news-section {
+    padding: 60px 20px;
+    background-color: #f4f4f4;
+    text-align: center;
+  }
+  
+  .news-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #006c43;
+  }
+  
+  .news-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  .news-card {
+    width: 300px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: right;
+    transition: transform 0.3s ease;
+  }
+  
+  .news-card:hover {
+    transform: translateY(-10px);
+  }
+  
+  .news-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .news-content {
+    padding: 15px;
+  }
+  
+  .news-content h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  .news-content p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+  
+  .news-content .date {
+    font-size: 14px;
+    color: #999;
+  }
+  
+   /*   التواصل*/
+   form {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    direction: rtl;
+  }
+  
+  fieldset {
+    border: none;
+  }
+  
+  legend {
+    font-size: 24px;
+    font-weight: bold;
+    color: #006c43;
+    margin-bottom: 20px;
+  }
+  
+  label {
+    display: block;
+    margin: 15px 0 5px;
+    font-size: 16px;
+    color: #333;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+  }
+  
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    border-color: #006c43;
+    box-shadow: 0 0 8px rgba(0, 108, 67, 0.2);
+  }
+  
+  textarea {
+    resize: vertical;
+  }
+  
+  input[type="submit"] {
+    background-color: #006c43;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  input[type="submit"]:hover {
+    background-color: #038e5a;
+  }
+
+  /* الخاتمه*/
+  footer {
+    background-color: #004225; /* أخضر غامق أنيق */
+    color: #fff;
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 16px;
+    margin-top: 50px;
+    border-top: 4px solid #ffcc00; /* خط علوي بلون العلم */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  footer p {
+    margin: 0;
+    letter-spacing: 1px;
+  }
+  

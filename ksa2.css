@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open sans', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background-image: url('imges/معلال.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: rgb(0, 0, 0);
+}
+
+a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem;
+}
+
+a:hover {
+    color: rgb(239, 216, 151);
+}
+
+/*   Header   */
+header {
+    background-color: rgba(0, 0, 0, 0.7); /*   لون الشريط   */
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.logo a {
+    margin-right: auto;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.nav-links li {
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    padding: 10px 20px;
+    display: block;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.action-btn {
+    background-color: #ffcc00;
+    color: #000;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+    background-color: #ffd633;
+    color: #000;
+}
+
+/*   Sidebar   */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: -5px 0 10px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+    transition: right 0.4s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sidebar.show {
+    right: 0;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sidebar a {
+    padding: 10px 15px;
+    display: block;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-btn {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/*   Section Styling   */
+section#home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 1);
+    flex-direction: column;
+}
+
+#home h1 {
+    font-size: 4rem;
+    color: #fff;
+}
+
+#home p {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-top: 10px;
+}
+
+/*   Responsive Design   */
+@media (max-width: 800px) {
+    .nav-links {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+}
+
+h3 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #006c43;
+  }
+
+/*   معالم تراثية   */
+
+  .heritage-section h3 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #006c43;
+  }
+  
+  .heritage-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    direction: rtl;
+  }
+  
+  .heritage-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+  
+  .heritage-text h4 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 20px;
+  }
+  
+  .heritage-text p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  
+  /*   معالم طبيعيه   */
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+    color: #333;
+}
+
+h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.places-list {
+    list-style: none;
+    padding: 0;
+}
+
+.places-list li {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background 0.3s ease;
+    cursor: pointer;
+}
+
+.places-list li:hover {
+    background-color: #f0f0f0;
+}
+
+.places-list h4 {
+    margin: 0 0 10px 0;
+    color: #27ae60;
+}
+
+.places-list img {
+    display: block;
+    margin: 0 auto 10px auto; /* توسيط الصورة أفقياً */
+    border-radius: 8px;
+}
+
+
+.description {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.3s ease;
+}
+
+.description.show {
+    max-height: 500px; /* يكفي لوصف طويل */
+    padding-top: 10px;
+}
+
+/* الترفيه*/
+h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.places-section details {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.places-section summary {
+    font-size: 18px;
+    font-weight: bold;
+    color: #007b55;
+    cursor: pointer;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.places-section img {
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+.places-section p {
+    line-height: 1.7;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* الشواطئ*/
+h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.beaches-list {
+    list-style: none;
+    padding: 0;
+}
+
+.beaches-list li {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.beaches-list h4 {
+    color: #1abc9c;
+    margin: 0 0 10px;
+}
+
+.beaches-list img {
+    display: block;
+    margin: 0 auto 10px;
+    border-radius: 10px;
+}
+
+.beaches-list p {
+    line-height: 1.7;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* ادين*/
+h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.religious-tourism {
+    list-style: none;
+    padding: 0;
+}
+
+.religious-tourism li {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.text {
+    flex: 1;
+    margin-right: 20px;
+}
+
+.text h4 {
+    color: #007b55;
+    margin-bottom: 10px;
+}
+
+.text p {
+    line-height: 1.7;
+    font-size: 15px;
+    text-align: justify;
+}
+
+.image {
+    flex-shrink: 0;
+}
+
+.image img {
+    border-radius: 10px;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
